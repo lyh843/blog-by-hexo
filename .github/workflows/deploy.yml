@@ -37,4 +37,3 @@ jobs:
           publish_dir: ./public
           destination_dir: hexo
           commit_message: "🚀 Auto deploy Hexo site to /hexo/"
-
