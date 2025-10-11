@@ -31,7 +31,7 @@ jobs:
       - name: Deploy to lyh843.github.io/hexo/
         uses: peaceiris/actions-gh-pages@v3
         with:
-          personal_token: ${{ secrets.PERSONAL_TOKEN }}
+          personal_token: ${{ secrets.PERSOMAL_TOKEN }}
           external_repository: lyh843/lyh843.github.io
           publish_branch: main
           publish_dir: ./public
