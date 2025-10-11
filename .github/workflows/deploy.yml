@@ -1,0 +1,35 @@
+name: Deploy Hexo to lyh843.github.io/hexo
+
+on:
+  push:
+    branches:
+      - main  # 当你推送源码到 hexo 仓库的 main 分支时触发
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Hexo
+        run: npx hexo generate
+
+      - name: Deploy to lyh843.github.io/hexo/
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          external_repository: lyh843/lyh843.github.io
+          publish_branch: main
+          publish_dir: ./public
+          destination_dir: hexo    # 发布到 /hexo 子目录
+          commit_message: "Auto-deployed Hexo site to /hexo/"
